@@ -110,6 +110,21 @@ contributions sum to 1.
 - **Sample data is illustrative.** Real Nordic IG prices require a data subscription
   (e.g. Nordic Bond Pricing / Stamdata); the CSV uploader lets you plug those in.
 
+## Known simplifications
+
+Deliberate limitations — knowing them is part of owning the model:
+
+- **Day count & timing.** Cash flows sit on a clean `t = i/f` grid (exactly 0.5 / 1.0 /
+  1.5 years). No day-count convention (Actual/Actual, 30/360, Actual/365), settlement lag,
+  accrued interest or stub periods. Fine for spread/duration/DTS on illustrative data; a
+  limitation for convention-correct pricing.
+- **Dates.** The model works in *years to maturity*, not calendar dates.
+- **OAS tree** uses annual steps and annual coupons — a transparent teaching lattice.
+- **Tracking error** uses a factor model with *assumed* vols, not estimated from history.
+- **Early warning** uses a synthetic, reproducible spread history (demo), not a live feed.
+- **No default modelling yet** — spread is taken as market-observed (no PD/LGD/expected loss;
+  on the roadmap).
+
 ## Deploy
 
 - **GitHub:** `git push` to a repo (see below).

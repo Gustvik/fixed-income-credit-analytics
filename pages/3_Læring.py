@@ -332,6 +332,31 @@ with tab6:
     )
 
 st.divider()
+
+with st.expander("⚠️ Kjente forenklinger — vær ærlig om disse"):
+    st.markdown(
+        "En modell er et kart, ikke terrenget. Å kjenne grensene er en del av å *eie* den — "
+        "og et pluss i et intervju, ikke et minus. Disse forenklingene er bevisste:\n\n"
+        "- **Day count & timing.** Kontantstrømmene ligger på et rent rutenett "
+        "($t = i/f$: eksakt 0,5 / 1,0 / 1,5 år). Ingen day count-konvensjon "
+        "(Actual/Actual, 30/360, Actual/365), ingen settlement-lag, ingen opptjente renter "
+        "(accrued) og ingen stub-perioder. For spread/durasjon/DTS på illustrative data er det "
+        "greit; for konvensjonsriktig prising er det en begrensning.\n"
+        "- **Datoer.** Modellen jobber i *år til forfall* (flyttall), ikke kalenderdatoer.\n"
+        "- **OAS-treet** bruker årlige steg og årlige kuponger — et transparent lærings­gitter, "
+        "ikke et produksjonsgitter.\n"
+        "- **Tracking error** bygger på en faktormodell med *antatte* volatiliteter, ikke "
+        "estimert fra historikk.\n"
+        "- **Early warning** bruker en syntetisk, reproduserbar spread-historikk (demo), ikke "
+        "en ekte daglig feed.\n"
+        "- **Data** er et illustrativt Nordic IG-univers; ekte priser krever en datakilde "
+        "(Nordic Bond Pricing / Stamdata).\n"
+        "- **Ingen misligholdsmodellering ennå** — spreaden tas som markedsobservert "
+        "(ingen PD/LGD/expected loss; på ROADMAP).\n\n"
+        "Verifiseringsvanen bak alt dette: regn de første kontantstrømmene for hånd og sjekk mot "
+        "modellen. Det er nettopp det testsuiten gjør — repriser hver input-obligasjon (~1e-11)."
+    )
+
 st.info(
     "Klarer du å forklare hver boks med egne ord — intuisjon, regneeksempel og et konkret tall "
     "fra appen — kan du forsvare hele modellen i et intervju.",

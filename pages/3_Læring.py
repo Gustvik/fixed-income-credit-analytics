@@ -150,6 +150,25 @@ with tab2:
         "*Credit Analysis* — ulike spread-mål og når de brukes.",
         "«G-spread er kjapp og intuitiv; Z-spread er den jeg stoler på når kurven er bratt.»",
     )
+    concept(
+        "Day count-konvensjoner & accrued",
+        "Day count-konvensjonen bestemmer hvordan *tid* måles mellom to datoer — og dermed både "
+        "diskontering og opptjente renter (accrued). En feil ser liten ut per periode, men "
+        "ACT/360 vs. ACT/365 gir en systematisk drift som akkumulerer over obligasjonens liv. "
+        "Derfor: sjekk konvensjonen mot kontrakten *før* noe annet, og regn de første "
+        "kontantstrømmene for hånd.",
+        [r"\text{ACT/365: } \tfrac{\text{faktiske dager}}{365},\quad \text{30/360: } \tfrac{30\text{-dagers måneder}}{360}",
+         r"\text{accrued} = \text{kupong}_{\text{periode}} \times \frac{\text{dager}(\text{forrige}\to\text{oppgjør})}{\text{dager}(\text{forrige}\to\text{neste})}"],
+        [r"\text{YF}(01.01.2024 \to 01.07.2024,\ 182\text{ dager, skuddår}):",
+         r"\text{ACT/365}=0.4986,\ \text{ACT/360}=0.5056,\ \text{30/360}=0.5000,\ \text{ACT/ACT}=0.4973",
+         r"\text{Over 10 år teller ACT/360 } 10.147\text{ «år» vs ACT/365 } 10.008\ \Rightarrow\ \sim 1.4\%\ \text{drift}"],
+        "Implementert i `fixed_income.daycount` (`year_fraction`, `accrued_interest`, "
+        "`price_dated`) — prøv kalkulatoren nederst i **Yield & Spread**-fanen på Credit "
+        "Portfolio.",
+        "*Fixed Income* — day count-konvensjoner og clean vs. dirty (accrued) pris.",
+        "«En day count-feil ser liten ut per periode, men ACT/360 vs. ACT/365 gir ~1,4 % "
+        "systematisk drift over 10 år — derfor sjekker jeg konvensjonen mot kontrakten først.»",
+    )
 
 # ── 3 · Rentefølsomhet ──────────────────────────────────────────────────────
 with tab3:
@@ -337,12 +356,12 @@ with st.expander("⚠️ Kjente forenklinger — vær ærlig om disse"):
     st.markdown(
         "En modell er et kart, ikke terrenget. Å kjenne grensene er en del av å *eie* den — "
         "og et pluss i et intervju, ikke et minus. Disse forenklingene er bevisste:\n\n"
-        "- **Day count & timing.** Kontantstrømmene ligger på et rent rutenett "
-        "($t = i/f$: eksakt 0,5 / 1,0 / 1,5 år). Ingen day count-konvensjon "
-        "(Actual/Actual, 30/360, Actual/365), ingen settlement-lag, ingen opptjente renter "
-        "(accrued) og ingen stub-perioder. For spread/durasjon/DTS på illustrative data er det "
-        "greit; for konvensjonsriktig prising er det en begrensning.\n"
-        "- **Datoer.** Modellen jobber i *år til forfall* (flyttall), ikke kalenderdatoer.\n"
+        "- **Day count & timing.** Day count-konvensjoner (ACT/ACT, 30/360, ACT/365, ACT/360), "
+        "accrued og datert prising er nå implementert i `fixed_income.daycount` (+ kalkulator "
+        "i Yield & Spread-fanen). Men *hurtigprisingen* av det illustrative universet i "
+        "dashbordet bruker fortsatt et rent rutenett ($t = i/f$), fordi prøvedataene er datert "
+        "i *år*, ikke kalenderdatoer. Stub-perioder og virkedags-/helligdagsjustering er ikke "
+        "modellert.\n"
         "- **OAS-treet** bruker årlige steg og årlige kuponger — et transparent lærings­gitter, "
         "ikke et produksjonsgitter.\n"
         "- **Tracking error** bygger på en faktormodell med *antatte* volatiliteter, ikke "

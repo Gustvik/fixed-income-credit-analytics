@@ -35,6 +35,7 @@ from .credit import (
     z_spread,
 )
 from .oas import calibrate_tree, oas_analysis, value_bond
+from .daycount import accrued_interest, coupon_schedule, price_dated, year_fraction
 
 __all__ = [
     # curve
@@ -73,6 +74,11 @@ __all__ = [
     "calibrate_tree",
     "oas_analysis",
     "value_bond",
+    # daycount
+    "accrued_interest",
+    "coupon_schedule",
+    "price_dated",
+    "year_fraction",
 ]
 
 __version__ = "0.3.0"

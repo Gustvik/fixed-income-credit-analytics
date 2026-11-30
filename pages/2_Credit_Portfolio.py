@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import altair as alt
 import pandas as pd
 import streamlit as st
 
 from fixed_income import (
     CreditBond,
+    accrued_interest,
     active_risk,
     analyse_bond,
     early_warning,
@@ -19,6 +22,7 @@ from fixed_income import (
     risk_budget,
     synthetic_spread_history,
     tracking_error,
+    year_fraction,
 )
 from fixed_income.data_io import load_credit_universe, load_govt_bonds, risk_free_curve
 
@@ -181,6 +185,37 @@ with tab_an:
             .interactive()
         )
         st.altair_chart(scatter, width="stretch")
+
+    with st.expander("🧮 Day count & accrued (kalkulator)"):
+        st.caption(
+            "Day count-konvensjonen styrer hvordan tid måles mellom datoer — og dermed "
+            "opptjente renter (accrued) og diskontering. Samme obligasjon, ulik konvensjon:"
+        )
+        d1, d2, d3, d4 = st.columns(4)
+        dc_cpn = d1.number_input("Kupong %", 0.0, 15.0, 4.00, 0.25, key="dc_cpn")
+        dc_freq = d2.selectbox("Frekvens", [1, 2, 4], index=1, key="dc_freq")
+        prev = d3.date_input("Forrige kupong", date(2026, 1, 15), key="dc_prev")
+        settle = d4.date_input("Oppgjør", date(2026, 4, 15), key="dc_settle")
+        nxt = st.date_input("Neste kupong", date(2026, 7, 15), key="dc_next")
+
+        if prev < settle <= nxt:
+            rows = []
+            for conv in ["ACT/365", "ACT/360", "30/360", "ACT/ACT"]:
+                yf = year_fraction(prev, settle, conv)
+                acc = accrued_interest(prev, settle, nxt, dc_cpn, int(dc_freq), conv)
+                rows.append({"Konvensjon": conv,
+                             "YF (forrige→oppgjør)": round(yf, 5),
+                             "Accrued /100": round(acc, 4)})
+            dc_df = pd.DataFrame(rows)
+            st.dataframe(dc_df, width="stretch", hide_index=True)
+            spread_bp = (dc_df["Accrued /100"].max() - dc_df["Accrued /100"].min()) * 100
+            st.caption(
+                f"Spenn i accrued mellom konvensjonene: **{spread_bp:.1f} bp** på denne datoen. "
+                "Lite i én periode, men ACT/360 teller ~1,4 % flere «år» enn ACT/365 over 10 år "
+                "— en systematisk skjevhet i hver diskonteringsfaktor."
+            )
+        else:
+            st.warning("Krever: forrige kupong < oppgjør ≤ neste kupong.")
 
 # --------------------------------------------------------------------------- #
 # TAB 2 — Portfolio construction, active risk, risk budget

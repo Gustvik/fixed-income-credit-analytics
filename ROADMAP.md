@@ -17,6 +17,7 @@ The list below is a direction of travel, not a schedule.
 | Option-adjusted spread on a binomial tree (callables) | Valuation of Bonds with Embedded Options |
 | Rate/spread scenario re-pricing; spread early-warning | Interest-Rate Risk / Credit Analysis |
 | Macro backdrop: policy rate, inflation, real vs. nominal rate, GDP (live Norges Bank + SSB) | Economics / Term Structure |
+| Day-count conventions (ACT/ACT, 30/360, ACT/365, ACT/360) + accrued interest & dated pricing | Fixed-Income Instruments |
 | Learning page mapping each metric to CFA topics | — (study companion) |
 
 ## Planned

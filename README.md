@@ -114,11 +114,11 @@ contributions sum to 1.
 
 Deliberate limitations — knowing them is part of owning the model:
 
-- **Day count & timing.** Cash flows sit on a clean `t = i/f` grid (exactly 0.5 / 1.0 /
-  1.5 years). No day-count convention (Actual/Actual, 30/360, Actual/365), settlement lag,
-  accrued interest or stub periods. Fine for spread/duration/DTS on illustrative data; a
-  limitation for convention-correct pricing.
-- **Dates.** The model works in *years to maturity*, not calendar dates.
+- **Day count & timing.** Day-count conventions (ACT/ACT, 30/360, ACT/365, ACT/360),
+  accrued interest and dated pricing now live in `fixed_income.daycount` (with a calculator
+  in the Credit page). The dashboard's *quick* pricing of the illustrative, dateless universe
+  still uses the clean `t = i/f` grid. Stub periods and business-day/holiday adjustment are
+  not modelled.
 - **OAS tree** uses annual steps and annual coupons — a transparent teaching lattice.
 - **Tracking error** uses a factor model with *assumed* vols, not estimated from history.
 - **Early warning** uses a synthetic, reproducible spread history (demo), not a live feed.
